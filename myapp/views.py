@@ -14,7 +14,7 @@ def  add_category(request):
 
 @api_view(['GET'])
 def all_category(request):
-    category=Category.objects.get(id=id)
+    category=Category.objects.all()
     serializers=CategorySerializer(category,many=True)
     return Response(serializers.data)
 
@@ -48,3 +48,5 @@ def  add_food(request):
         serializers.save()
         return Response("Food Added Successfully")
     return Response(serializers.errors)
+
+
