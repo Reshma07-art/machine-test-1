@@ -39,4 +39,12 @@ def delete_category(request,id):
     category=Category.objects.get(id=id)
     category.delete()
     return Response("Category Deleted Successfully")
-    
+
+
+@api_view(['POST'])
+def  add_food(request):
+    serializers=FoodSerializer(data=request.data)
+    if serializers.is_valid():
+        serializers.save()
+        return Response("Food Added Successfully")
+    return Response(serializers.errors)
