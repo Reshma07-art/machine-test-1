@@ -31,6 +31,7 @@ def update_category(request,id):
     category=Category.objects.get(id=id)
     serializers=CategorySerializer(data=request.data,instance=category,partial=True)
     if serializers.is_valid():
+        serializers.save()
         return Response("Category Updated Successfully")
     return Response(serializers.errors)
 
