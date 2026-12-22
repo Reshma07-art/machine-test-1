@@ -1,3 +1,13 @@
 from django.shortcuts import render
+from.serializers import CategorySerializer,FoodSerializer
+from.models import Category,Food
+from rest_framework.response import Response
+from rest_framework.decorators import api_view
 
-# Create your views here.
+@api_view(['POST'])
+def  add_category(request):
+    serializers=CategorySerializer(data=request.data)
+    if serializers.is_valid():
+        serializers.save()
+        return Response("Category Added Successfully")
+    return Response(serializers.errors)
