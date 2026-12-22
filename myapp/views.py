@@ -26,3 +26,10 @@ def single_category(request,id):
     return Response(serializers.data)
 
 
+@api_view(['PUT'])
+def update_category(request,id):
+    category=Category.objects.get(id=id)
+    serializers=CategorySerializer(data=request.data,instance=category,partial=True)
+    if serializers.is_valid():
+        return Response("Category Updated Successfully")
+    return Response(serializers.errors)
