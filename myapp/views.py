@@ -33,3 +33,10 @@ def update_category(request,id):
     if serializers.is_valid():
         return Response("Category Updated Successfully")
     return Response(serializers.errors)
+
+@api_view(['DELETE'])
+def delete_category(request,id):
+    category=Category.objects.get(id=id)
+    category.delete()
+    return Response("Category Deleted Successfully")
+    
