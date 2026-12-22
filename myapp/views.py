@@ -20,7 +20,9 @@ def all_category(request):
 
 
 @api_view(['GET'])
-def single_category(request):
+def single_category(request,id):
     category=Category.objects.get(id=id)
     serializers=CategorySerializer(category,many=False)
     return Response(serializers.data)
+
+
