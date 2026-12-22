@@ -11,3 +11,11 @@ def  add_category(request):
         serializers.save()
         return Response("Category Added Successfully")
     return Response(serializers.errors)
+
+@api_view(['GET'])
+def all_category(request):
+    category=Category.objects.get(id=id)
+    serializers=CategorySerializer(category,many=True)
+    return Response(serializers.data)
+
+
