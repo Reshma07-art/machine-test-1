@@ -16,7 +16,24 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from myapp import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('add_category/',views.add_category),
+    path('all_category/',views.all_category),
+    path('single_category/<int:id>',views.single_category),
+    path('update_category/<int:id>',views.update_category),
+    path('delete_category/<int:id>',views.delete_category),
+
+
+    path('add_food/',views.add_food),
+    path('all_food/',views.all_food),
+    path('single_food/<int:id>',views.single_food),
+    path('update_food/<int:id>',views.update_food),
+    path('delete_food/<int:id>',views.delete_food),
 ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
