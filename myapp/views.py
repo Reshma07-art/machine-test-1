@@ -71,3 +71,10 @@ def update_food(request,id):
         serializers.save()
         return Response("Food Updated Succeesfully")
     return Response(serializers.error)
+
+@api_view(['DELETE'])
+def delete_food(request,id):
+    food=Food.objects.get(id=id)
+    food.delete()
+    return Response("Food Deleted Successfully")
+
