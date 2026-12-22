@@ -56,3 +56,9 @@ def all_food(request):
     food=Food.objects.all()
     serializers=FoodSerializer(food,many=True)
     return Response(serializers.data)
+
+@api_view(['GET'])
+def single_food(request,id):
+    food=Food.objects.get(id=id)
+    serializers=FoodSerializer(food,many=False)
+    return Response(serializers.data)
