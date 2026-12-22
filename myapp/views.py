@@ -62,3 +62,12 @@ def single_food(request,id):
     food=Food.objects.get(id=id)
     serializers=FoodSerializer(food,many=False)
     return Response(serializers.data)
+
+@api_view(['PUT'])
+def update_food(request,id):
+    food=FoodSerializer.objects.get(id=id)
+    serializers=FoodSerializer(data=request.data,instance=food,partial=True)
+    if serializers.is_valid():
+        serializers.save()
+        return Response("Food Updated Succeesfully")
+    return Response(serializers.error)
