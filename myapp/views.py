@@ -19,3 +19,8 @@ def all_category(request):
     return Response(serializers.data)
 
 
+@api_view(['GET'])
+def single_category(request):
+    category=Category.objects.get(id=id)
+    serializers=CategorySerializer(category,many=False)
+    return Response(serializers.data)
